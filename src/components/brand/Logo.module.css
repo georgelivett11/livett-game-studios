@@ -1,0 +1,84 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 307;
+  object-fit: contain;
+  user-select: none;
+}
+
+.logo picture {
+  width: 100%;
+}
+
+/* White plaque: an intentional surface that matches the artwork's own white field */
+.plaque {
+  position: relative;
+  background: var(--c-white);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 10px 30px -10px rgba(8, 9, 26, 0.55);
+}
+
+.plaque::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--g-spectrum);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.sm {
+  width: 150px;
+}
+.plaque.sm {
+  width: 160px;
+  padding: 7px 14px;
+  border-radius: 12px;
+}
+
+.md {
+  width: 220px;
+}
+.plaque.md {
+  width: 240px;
+  padding: 12px 20px;
+}
+
+.lg {
+  width: min(420px, 70vw);
+}
+.plaque.lg {
+  padding: clamp(14px, 2vw, 24px) clamp(18px, 2.6vw, 34px);
+  border-radius: 22px;
+}
+
+.xl {
+  width: min(560px, 80vw);
+}
+.plaque.xl {
+  padding: clamp(18px, 2.4vw, 32px) clamp(22px, 3vw, 44px);
+  border-radius: 28px;
+}
+
+@media (max-width: 760px) {
+  .plaque.sm {
+    width: 132px;
+    padding: 6px 11px;
+  }
+}

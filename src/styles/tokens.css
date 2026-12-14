@@ -1,0 +1,90 @@
+/* ─────────────────────────────────────────────────────────────
+   LIVETT GAME STUDIOS — design tokens
+   Palette drawn directly from the official logo.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  /* Brand spectrum */
+  --c-cyan: #00d9ff;
+  --c-blue: #286bff;
+  --c-purple: #792bff;
+  --c-magenta: #f000c8;
+  --c-coral: #ff4d86;
+  --c-orange: #ff852e;
+  --c-yellow: #ffd84a;
+
+  /* Neutrals */
+  --c-navy: #08091a;
+  --c-navy-2: #0d0e24;
+  --c-charcoal: #111322;
+  --c-white: #ffffff;
+  --c-mist: #f5f4fb;
+  --c-mist-2: #ecebf6;
+
+  /* Text */
+  --t-ink: #0b0c1f;          /* 19.1:1 on white */
+  --t-ink-soft: #464962;     /* 8.6:1 on white */
+  --t-ink-faint: #61647d;    /* 5.9:1 on white */
+  --t-on-dark: #ffffff;
+  --t-on-dark-soft: #c3c5dc; /* 11.5:1 on navy */
+  --t-on-dark-faint: #9497b3;/* 6.9:1 on navy */
+
+  /* Lines */
+  --line-light: rgba(17, 19, 34, 0.1);
+  --line-dark: rgba(255, 255, 255, 0.12);
+
+  /* Signature gradients */
+  --g-1: linear-gradient(100deg, var(--c-cyan) 0%, var(--c-blue) 48%, var(--c-purple) 100%);
+  --g-2: linear-gradient(100deg, var(--c-blue) 0%, var(--c-purple) 34%, var(--c-magenta) 68%, var(--c-coral) 100%);
+  --g-3: linear-gradient(100deg, var(--c-purple) 0%, var(--c-magenta) 34%, var(--c-orange) 72%, var(--c-yellow) 100%);
+  --g-4: linear-gradient(100deg, var(--c-cyan) 0%, var(--c-blue) 34%, var(--c-purple) 66%, var(--c-coral) 100%);
+  --g-spectrum: linear-gradient(90deg, var(--c-cyan), var(--c-blue), var(--c-purple), var(--c-magenta), var(--c-coral), var(--c-orange), var(--c-yellow));
+  /* Gradient text that keeps ≥3:1 contrast on white (large display type only) */
+  --g-text-light: linear-gradient(100deg, var(--c-blue) 0%, var(--c-purple) 45%, var(--c-magenta) 100%);
+
+  /* Typography */
+  --f-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --f-body: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-mega: clamp(3rem, 1rem + 8.4vw, 10.5rem);
+  --fs-display: clamp(2.75rem, 1.2rem + 6.2vw, 7.5rem);
+  --fs-h1: clamp(2.5rem, 1.4rem + 4.6vw, 6rem);
+  --fs-h2: clamp(2.1rem, 1.3rem + 3.2vw, 4.5rem);
+  --fs-h3: clamp(1.35rem, 1.1rem + 0.9vw, 1.9rem);
+  --fs-lead: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.75rem;
+
+  /* Layout */
+  --container: 1360px;
+  --container-narrow: 860px;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --section-y: clamp(5.5rem, 3rem + 9vw, 11rem);
+  --header-h: 84px;
+
+  /* Shape */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-slow: 900ms;
+
+  /* Elevation */
+  --shadow-soft: 0 1px 2px rgba(8, 9, 26, 0.06), 0 12px 40px -12px rgba(8, 9, 26, 0.18);
+  --shadow-lift: 0 2px 6px rgba(8, 9, 26, 0.08), 0 30px 80px -24px rgba(40, 20, 120, 0.35);
+  --glow-purple: 0 0 0 1px rgba(121, 43, 255, 0.35), 0 18px 60px -12px rgba(121, 43, 255, 0.55);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header-h: 72px;
+  }
+}

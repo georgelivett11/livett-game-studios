@@ -1,0 +1,217 @@
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-areas:
+    'graham bubble'
+    'graham controls';
+  align-items: center;
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(60% 80% at 25% 30%, rgba(121, 43, 255, 0.45), transparent 70%),
+    linear-gradient(170deg, #22104f, #120a2c 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.spot {
+  position: absolute;
+  top: -40%;
+  left: 8%;
+  width: 40%;
+  height: 160%;
+  background: linear-gradient(180deg, rgba(255, 230, 160, 0.2), transparent 75%);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  z-index: -1;
+}
+
+.grahamWrap {
+  position: relative;
+  grid-area: graham;
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+}
+
+/* A disc in the capture's own background colour, so the crop's edges dissolve. */
+.grahamWrap::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 118%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    #110d22 60%,
+    rgba(17, 13, 34, 0.75) 72%,
+    rgba(255, 194, 26, 0.1) 86%,
+    transparent 100%
+  );
+}
+
+.graham {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+  transform-origin: 50% 90%;
+}
+
+.stage[data-speaking] .graham {
+  animation: graham-talk 320ms ease-in-out infinite alternate;
+}
+
+@keyframes graham-talk {
+  to {
+    transform: translateY(-3px) rotate(-0.8deg) scale(1.01);
+  }
+}
+
+.bubble {
+  position: relative;
+  grid-area: bubble;
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 22px;
+  background: var(--c-white);
+  color: #1b0d3d;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6);
+}
+
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  margin-top: -14px;
+  border: 14px solid transparent;
+  border-right-color: var(--c-white);
+  border-left: 0;
+}
+
+.moment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.name {
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7a2cff;
+}
+
+.momentLabel {
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-pill);
+  background: #f1ebff;
+  color: #4b2a8f;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.quote {
+  margin: 0;
+}
+
+.quote p {
+  font-family: var(--f-display);
+  font-size: clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  min-height: 3.75em;
+}
+
+.ghost {
+  color: transparent;
+}
+
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: #7a2cff;
+  animation: caret 700ms steps(2) infinite;
+}
+
+@keyframes caret {
+  to {
+    opacity: 0;
+  }
+}
+
+.controls {
+  grid-area: controls;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--c-white);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.control:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.count {
+  margin-left: 0.5rem;
+  font-family: var(--f-display);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--t-on-dark-faint);
+}
+
+@media (max-width: 760px) {
+  .stage {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'graham'
+      'bubble'
+      'controls';
+  }
+
+  .grahamWrap {
+    max-width: 200px;
+    margin-bottom: 0.5rem;
+  }
+
+  .bubble::before {
+    left: 50%;
+    top: -14px;
+    margin: 0 0 0 -14px;
+    border: 14px solid transparent;
+    border-bottom-color: var(--c-white);
+    border-top: 0;
+  }
+}

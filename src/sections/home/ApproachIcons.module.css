@@ -1,0 +1,93 @@
+.icon {
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+}
+
+/* Ideas — rays breathe around the spark */
+.rays line {
+  animation: ray 2.8s ease-in-out infinite;
+  transform-origin: 40px 40px;
+}
+
+.rays line:nth-child(even) {
+  animation-delay: 1.4s;
+}
+
+@keyframes ray {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ideaSpark {
+  transform-origin: 40px 40px;
+  animation: idea-pulse 2.8s var(--ease-in-out) infinite;
+}
+
+@keyframes idea-pulse {
+  50% {
+    transform: scale(1.12) rotate(45deg);
+  }
+}
+
+/* Design — a path is drafted through the grid */
+.designPath {
+  stroke-dasharray: 100;
+  animation: draft 4.5s var(--ease-in-out) infinite;
+}
+
+@keyframes draft {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  55%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+.node {
+  animation: node-blink 3.6s ease-in-out infinite;
+}
+
+@keyframes node-blink {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Development — layers assemble into a stack */
+.layer {
+  animation: stack 3.4s var(--ease-in-out) infinite;
+}
+
+@keyframes stack {
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+/* Experience — a moon on a looping orbit */
+.orbiter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit 5s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}

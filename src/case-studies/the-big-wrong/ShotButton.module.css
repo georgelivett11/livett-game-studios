@@ -1,0 +1,70 @@
+.shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #120c2a;
+  color: inherit;
+  cursor: zoom-in;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 30px 80px -30px rgba(12, 4, 40, 0.85);
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 900ms var(--ease-out);
+}
+
+.shot:hover img {
+  transform: scale(1.025);
+}
+
+.shot:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 216, 74, 0.45),
+    0 40px 90px -30px rgba(121, 43, 255, 0.6);
+}
+
+.zoom {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(8, 9, 26, 0.72);
+  color: var(--c-white);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-med) var(--ease-spring);
+}
+
+.shot:hover .zoom,
+.shot:focus-visible .zoom {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .zoom {
+    opacity: 1;
+    transform: none;
+  }
+}

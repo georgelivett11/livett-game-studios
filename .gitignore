@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.*
+!.env.example
+.netlify
+*.log
+.DS_Store
+test-results
+*.zip
+deliverables/

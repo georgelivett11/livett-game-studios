@@ -1,0 +1,144 @@
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource-variable/manrope/wght.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  background: var(--c-navy);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--f-body);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--t-ink);
+  background: var(--c-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img,
+svg,
+video,
+picture {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+ul,
+ol,
+dl {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--c-magenta);
+  color: var(--c-white);
+}
+
+/* Visible, brand-consistent focus for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--c-cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.on-light :focus-visible,
+.on-light:focus-visible {
+  outline-color: var(--c-blue);
+}
+
+/* Programmatic focus targets (page headings) should not show a ring */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+main {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visitor-selected "pause motion" (WCAG 2.2.2) */
+html[data-motion='paused'] *,
+html[data-motion='paused'] *::before,
+html[data-motion='paused'] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Hold entrance animations while the intro curtain is up */
+html.intro-active [data-hero] *,
+html.intro-active [data-hero] *::before,
+html.intro-active [data-hero] *::after {
+  animation-play-state: paused !important;
+}

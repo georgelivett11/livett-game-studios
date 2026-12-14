@@ -1,0 +1,15 @@
+# Netlify configuration for LIVETT GAME STUDIOS
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Prerendered pages live at /<route>/index.html and are served at clean URLs.
+# Unknown paths fall through to the prerendered /404.html with a 404 status.
+# Security and caching headers are generated into dist/_headers at build time.

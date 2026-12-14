@@ -1,0 +1,186 @@
+.updated {
+  margin-top: 1.5rem;
+  font-family: var(--f-display);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--t-on-dark-faint);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.toc {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  padding: 1.5rem;
+  border-radius: var(--r-md);
+  background: var(--c-mist);
+}
+
+.tocTitle {
+  margin-bottom: 1rem;
+  font-family: var(--f-display);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--t-ink-faint);
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  color: var(--t-ink-soft);
+  transition: color var(--dur-fast) ease;
+}
+
+.toc a:hover {
+  color: var(--c-purple);
+}
+
+.toc a span {
+  color: var(--t-ink-faint);
+  font-size: 0.8125rem;
+  padding-top: 0.1em;
+}
+
+.prose {
+  min-width: 0;
+  max-width: 760px;
+  overflow-wrap: anywhere;
+  color: var(--t-ink-soft);
+}
+
+.section + .section {
+  margin-top: 3.5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--t-ink);
+}
+
+.num {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--c-purple);
+}
+
+.section h3 {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--t-ink);
+}
+
+.section p + p,
+.section p + ul,
+.section ul + p,
+.section table + p {
+  margin-top: 1rem;
+}
+
+.section ul {
+  padding-left: 1.25rem;
+}
+
+.section li + li {
+  margin-top: 0.5rem;
+}
+
+.section li::marker {
+  color: var(--c-purple);
+}
+
+.section strong {
+  color: var(--t-ink);
+}
+
+.section a {
+  color: var(--c-blue);
+  font-weight: 600;
+}
+
+.section table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.section th,
+.section td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--line-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+.section th {
+  font-family: var(--f-display);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--t-ink);
+}
+
+.confirm {
+  display: inline;
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: rgba(255, 216, 74, 0.28);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: var(--t-ink);
+}
+
+.confirmTag {
+  font-family: var(--f-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7a4a00;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toc {
+    position: relative;
+    top: auto;
+  }
+
+  .section table {
+    display: block;
+    overflow-x: auto;
+  }
+}

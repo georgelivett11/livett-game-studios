@@ -1,0 +1,86 @@
+.section {
+  overflow: hidden;
+  text-align: center;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 -30% 0;
+  height: 80%;
+  background: radial-gradient(50% 60% at 50% 100%, rgba(121, 43, 255, 0.45), transparent 70%);
+  pointer-events: none;
+}
+
+.rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(1100px, 140vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.rings span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rings span:nth-child(2) {
+  inset: 14%;
+  border-color: rgba(0, 217, 255, 0.16);
+  border-style: dashed;
+  animation: spin 80s linear infinite;
+}
+
+.rings span:nth-child(3) {
+  inset: 28%;
+  border: 1px solid transparent;
+  background: conic-gradient(from 90deg, transparent 0 70%, rgba(240, 0, 200, 0.7), rgba(255, 216, 74, 0.9) 80%, transparent 82%) border-box;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: spin 14s linear infinite;
+}
+
+.ringSpark {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  margin-bottom: 1.5rem;
+  color: var(--t-on-dark-soft);
+}
+
+.title {
+  font-size: clamp(2.8rem, 1rem + 6.4vw, 8.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.text {
+  max-width: 46ch;
+  margin: 2rem auto 2.75rem;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--t-on-dark-soft);
+}

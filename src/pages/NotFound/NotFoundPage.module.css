@@ -1,0 +1,170 @@
+.page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 3rem) 0 5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(50% 50% at 75% 40%, rgba(255, 77, 134, 0.22), transparent 70%),
+    radial-gradient(40% 40% at 10% 90%, rgba(0, 217, 255, 0.16), transparent 70%),
+    var(--c-navy);
+  color: var(--c-white);
+  isolation: isolate;
+}
+
+.space {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(60% 60% at 70% 45%, #000, transparent 80%);
+  mask-image: radial-gradient(60% 60% at 70% 45%, #000, transparent 80%);
+}
+
+.drift {
+  position: absolute;
+  top: 18%;
+  right: 8%;
+  width: min(34vw, 420px);
+  aspect-ratio: 1;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translate3d(-30px, 40px, 0) rotate(12deg);
+  }
+}
+
+.planet {
+  width: 70% !important;
+  margin: 15%;
+}
+
+.brokenOrbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.brokenOrbit ellipse {
+  animation: orbit-drift 14s linear infinite;
+}
+
+@keyframes orbit-drift {
+  to {
+    stroke-dashoffset: -1150;
+  }
+}
+
+.s1,
+.s2,
+.s3 {
+  position: absolute;
+  animation: twinkle 3s ease-in-out infinite;
+}
+.s1 {
+  top: 24%;
+  left: 46%;
+}
+.s2 {
+  bottom: 22%;
+  right: 30%;
+  animation-delay: 1s;
+}
+.s3 {
+  top: 66%;
+  left: 8%;
+  animation-delay: 2s;
+}
+
+@keyframes twinkle {
+  50% {
+    transform: scale(1.4) rotate(45deg);
+    opacity: 0.5;
+  }
+}
+
+.inner {
+  position: relative;
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  gap: 0.05em;
+  font-family: var(--f-display);
+  font-size: clamp(5rem, 2rem + 14vw, 15rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+
+.digit {
+  background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.35));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zero {
+  display: inline-block;
+  width: 0.62em;
+  aspect-ratio: 1;
+  margin: 0 0.04em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0, var(--c-cyan) 12%, var(--c-blue) 35%, var(--c-purple) 60%, var(--c-magenta) 85%);
+  box-shadow: 0 0 60px rgba(121, 43, 255, 0.6);
+  animation: wobble 6s ease-in-out infinite alternate;
+}
+
+@keyframes wobble {
+  to {
+    transform: translateY(-8%) rotate(20deg);
+  }
+}
+
+.coords {
+  margin: 1.5rem 0 2rem;
+  font-family: var(--f-display);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--t-on-dark-faint);
+}
+
+.title {
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 1.2rem + 4.6vw, 6.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.text {
+  max-width: 40ch;
+  margin: 1.75rem 0 2.5rem;
+  font-size: var(--fs-lead);
+  color: var(--t-on-dark-soft);
+}
+
+@media (max-width: 760px) {
+  .drift {
+    top: 8%;
+    right: -18%;
+    width: 70vw;
+    opacity: 0.6;
+  }
+}

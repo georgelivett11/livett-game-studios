@@ -1,0 +1,148 @@
+.world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.stars span {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.5;
+  animation: star-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+.constellation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.r1 {
+  width: 120px;
+  height: 120px;
+  border: 1.5px dashed rgba(0, 217, 255, 0.7);
+  animation: spin 24s linear infinite;
+}
+
+.r2 {
+  width: 200px;
+  height: 200px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--c-navy), var(--c-navy)) padding-box,
+    conic-gradient(from 0deg, transparent, var(--c-purple), var(--c-magenta), transparent 60%) border-box;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: spin 9s linear infinite;
+}
+
+.r3 {
+  width: 300px;
+  height: 300px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  animation: spin 60s linear infinite reverse;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--c-yellow);
+  box-shadow: 0 0 10px var(--c-orange);
+  animation: converge 3.8s var(--ease-in-out) infinite;
+}
+
+.particle:nth-child(3n) {
+  background: var(--c-cyan);
+  box-shadow: 0 0 10px var(--c-cyan);
+}
+
+.particle:nth-child(3n + 1) {
+  background: var(--c-magenta);
+  box-shadow: 0 0 10px var(--c-magenta);
+}
+
+@keyframes converge {
+  0% {
+    transform: rotate(var(--a)) translateX(var(--dist)) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(calc(var(--a) + 70deg)) translateX(12px) scale(1);
+    opacity: 0;
+  }
+}
+
+.nucleus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0, var(--c-cyan) 18%, var(--c-purple) 55%, var(--c-magenta) 80%, transparent 82%);
+  box-shadow: 0 0 60px 10px rgba(121, 43, 255, 0.6), 0 0 120px 30px rgba(240, 0, 200, 0.25);
+  animation: nucleus 4s ease-in-out infinite alternate;
+}
+
+@keyframes nucleus {
+  to {
+    scale: 1.14;
+  }
+}
+
+.coreSpark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  animation: core-spark 4s ease-in-out infinite alternate;
+}
+
+@keyframes core-spark {
+  to {
+    rotate: 90deg;
+    scale: 1.3;
+  }
+}

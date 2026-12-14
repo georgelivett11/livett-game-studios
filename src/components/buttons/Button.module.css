@@ -1,0 +1,208 @@
+.button {
+  --btn-h: 52px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: var(--btn-h);
+  padding: 0 0.6rem 0 1.6rem;
+  border: 0;
+  border-radius: var(--r-pill);
+  font-family: var(--f-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out),
+    background-color var(--dur-med) var(--ease-out),
+    color var(--dur-med) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lg {
+  --btn-h: 60px;
+  font-size: 0.9375rem;
+  padding-left: 1.9rem;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+}
+
+.arrow {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: calc(var(--btn-h) - 14px);
+  height: calc(var(--btn-h) - 14px);
+  border-radius: 50%;
+  overflow: hidden;
+  transition: background-color var(--dur-med) var(--ease-out);
+}
+
+.arrow svg {
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.button:hover .arrow svg,
+.button:focus-visible .arrow svg {
+  animation: arrow-pass 520ms var(--ease-out);
+}
+
+@keyframes arrow-pass {
+  0% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(160%);
+  }
+  46% {
+    transform: translateX(-160%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Primary — brand gradient (white text ≥5:1 across every stop) with a light sheen */
+.primary {
+  color: var(--c-white);
+  background: linear-gradient(100deg, #2a5ef0 0%, #792bff 50%, #c4009f 100%);
+  background-size: 140% 100%;
+  background-position: 0% 50%;
+  box-shadow: 0 10px 30px -12px rgba(121, 43, 255, 0.7);
+}
+
+.primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 800ms var(--ease-out);
+}
+
+.primary:hover {
+  background-position: 100% 50%;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 16px 44px -12px rgba(240, 0, 200, 0.65);
+  transition:
+    background-position 700ms var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.primary:hover::after {
+  transform: translateX(120%);
+}
+
+.primary .arrow {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Secondary — outline */
+.secondary {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.secondary.tone-dark {
+  color: var(--c-white);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4);
+}
+
+.secondary.tone-light {
+  color: var(--t-ink);
+  box-shadow: inset 0 0 0 1.5px rgba(11, 12, 31, 0.3);
+}
+
+.secondary.tone-dark:hover {
+  background: var(--c-white);
+  color: var(--c-navy);
+  box-shadow: inset 0 0 0 1.5px var(--c-white);
+}
+
+.secondary.tone-light:hover {
+  background: var(--c-navy);
+  color: var(--c-white);
+  box-shadow: inset 0 0 0 1.5px var(--c-navy);
+}
+
+.secondary .arrow {
+  background: rgba(127, 127, 160, 0.16);
+}
+
+/* Light — white pill for colourful backgrounds */
+.light {
+  color: var(--c-navy);
+  background: var(--c-white);
+  box-shadow: 0 14px 40px -16px rgba(8, 9, 26, 0.6);
+}
+
+.light .arrow {
+  color: var(--c-white);
+  background: var(--c-navy);
+}
+
+.light:hover {
+  box-shadow: 0 18px 50px -14px rgba(8, 9, 26, 0.75);
+  transform: translateY(-2px);
+}
+
+.light:hover .arrow {
+  background: var(--c-purple);
+}
+
+/* Text link with animated underline */
+.text {
+  min-height: 44px;
+  padding: 0;
+  gap: 0.6rem;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+}
+
+.text.tone-dark {
+  color: var(--c-white);
+}
+.text.tone-light {
+  color: var(--t-ink);
+}
+
+.text .label {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size var(--dur-med) var(--ease-out);
+}
+
+.text:hover .label {
+  background-size: 0 1.5px;
+  background-position: 100% 100%;
+}
+
+.text .arrow {
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
