@@ -1,4 +1,5 @@
 import { matchPath } from 'react-router';
+import { CASE_STUDIES, isCaseStudyKey } from '../case-studies/registry';
 import { lazyPage } from './lazyPage';
 
 export const HomePage = lazyPage(() => import('../pages/Home/HomePage'));
@@ -20,14 +21,23 @@ const TABLE = [
   { path: '/cookie-policy', page: CookiePolicyPage },
 ];
 
-const ALL = [...TABLE.map((entry) => entry.page), NotFoundPage];
+const ALL = [...TABLE.map((entry) => entry.page), NotFoundPage, ...Object.values(CASE_STUDIES)];
 
 /** Loads the page module(s) needed to render `pathname` without suspending. */
 export function preloadRoute(pathname: string) {
-  const match = TABLE.find((entry) => matchPath({ path: entry.path, end: true }, pathname));
+  let params: Record<string, string | undefined> = {};
+  const match = TABLE.find((entry) => {
+    const found = matchPath({ path: entry.path, end: true }, pathname);
+    if (found) params = found.params;
+    return !!found;
+  });
   const loads = [match ? match.page.preload() : NotFoundPage.preload()];
-  // Game detail pages fall back to the 404 page for unknown slugs.
-  if (match?.page === GameDetailPage) loads.push(NotFoundPage.preload());
+  if (match?.page === GameDetailPage) {
+    // Game detail pages fall back to the 404 page for unknown slugs, and games
+    // with a bespoke case study need that chunk before the first render.
+    loads.push(NotFoundPage.preload());
+    if (isCaseStudyKey(params.slug)) loads.push(CASE_STUDIES[params.slug].preload());
+  }
   return Promise.all(loads);
 }
 

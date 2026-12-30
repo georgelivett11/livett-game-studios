@@ -4,7 +4,7 @@
  * are generated from this data automatically.
  */
 
-export type ReleaseStatus = 'announced' | 'in-development' | 'feature-complete' | 'early-access' | 'released';
+export type ReleaseStatus = 'announced' | 'in-development' | 'feature-complete' | 'early-access' | 'playable' | 'released';
 
 export type Platform =
   | 'PC'
@@ -17,6 +17,9 @@ export type Platform =
   | 'iOS'
   | 'Android'
   | 'Web';
+
+/** Bespoke case-study layouts in src/case-studies (see registry.ts). */
+export type CaseStudyKey = 'the-big-wrong' | 'the-bench' | 'order-up' | 'house-edge';
 
 export interface GameImage {
   /** Path under /public, e.g. "/games/my-game/cover.webp". */
@@ -51,9 +54,11 @@ export interface Game {
   trailerUrl?: string;
   storeLinks: StoreLink[];
   /** Accent gradient used across the game's card and page. */
-  accent?: 'cyan' | 'violet' | 'sunset';
+  accent?: 'cyan' | 'violet' | 'sunset' | 'brass' | 'diner' | 'casino';
   /** Studio credit shown on cards and pages. */
   studio: string;
+  /** Page <title> override (default "<title> | Case Study | LIVETT GAME STUDIOS" for featured games). */
+  seoTitle?: string;
   /** Meta description for the game's page (about 150 characters). */
   seoDescription?: string;
   /** Short card blurb (falls back to the tagline). */
@@ -73,7 +78,14 @@ export interface Game {
   /** 1200×630 share image for the game's page. */
   socialImage?: GameImage;
   /** Key of a bespoke case-study layout in src/case-studies (otherwise the standard template is used). */
-  caseStudy?: 'the-big-wrong';
+  caseStudy?: CaseStudyKey;
+  /**
+   * Public URL where the game can be played. Only set this to a verified, live
+   * address: the "Play the game" button appears only when it is present.
+   */
+  playUrl?: string;
+  /** Label for the catalogue card's call to action (default "Explore the case study"). */
+  cardCta?: string;
   /** Minimum and maximum players, for structured data. */
   playerRange?: [number, number];
 }
@@ -83,5 +95,6 @@ export const RELEASE_STATUS_LABEL: Record<ReleaseStatus, string> = {
   'in-development': 'In development',
   'feature-complete': 'Feature-complete',
   'early-access': 'Early access',
+  playable: 'Playable now',
   released: 'Out now',
 };

@@ -4,7 +4,7 @@ The digital flagship of **LIVETT GAME STUDIOS**, an independent game development
 
 A multi-page, prerendered React + TypeScript site with a bespoke design system drawn from the official logo,
 cinematic CSS/SVG motion, a working server-side contact form (Netlify Function + Resend), and a portfolio led by
-the studio's first featured project, **THE BIG WRONG**, with its own full case-study page.
+four featured projects, **THE BIG WRONG**, **THE BENCH**, **ORDER UP!** and **HOUSE EDGE**, each with its own full case-study page.
 
 ---
 
@@ -180,6 +180,77 @@ shows its designed "first chapter" state.
   against a live Supabase project, and the game is not publicly deployed. Update `VERIFICATION`, `NEXT_MILESTONES`
   and the status copy in `content.ts` when that changes, and add a play link only once a real public URL exists.
 
+### THE BENCH (featured case study)
+
+- **Data:** `src/data/games/the-bench.ts` holds the catalogue entry and all 22 screenshots with the pack's captions
+  (short captions in overlays and the viewer, long captions as alt text). Screenshots 13, 15 and 17 carry spoiler
+  notes and 14 and 15 are marked as captured in separate playthroughs, so they are never presented as one case.
+  The long-form copy is in `src/case-studies/the-bench/content.ts`, taken from the supplied portfolio pack.
+- **Page:** `src/case-studies/the-bench/` contains the page: hero, introduction, the ten gameplay systems, the
+  investigation, the courtroom, judgment, sentencing, appeals, the press, the career, technical development and the
+  gallery. It includes an interactive statement comparison and an objection ruling built from genuine in-game text,
+  and veils outcome screenshots (13, 15, 17) until the visitor chooses to see them. It uses the game's own palette
+  and type (Playfair Display and Cormorant Garamond, self-hosted via `@fontsource-variable`).
+- **Logo:** the supplied logo artwork reads "THE JUDGE", which is not the game's title, and the in-game emblem
+  carries part of that lettering. The site always names the game **THE BENCH** in text and shows the artwork only
+  inside the genuine title-screen screenshot (01), directly above the correct title. No logo file is copied or altered.
+- **Play link:** none is shown, because no public URL has been verified. Set `playUrl` in `the-bench.ts` to a live
+  address and the "Play the game" buttons appear on the page (hero and closing section) and in the structured data.
+- **Status:** the Supabase backend (accounts, cloud saves, server-side marking, optional AI witness interviews) is
+  described as *deployment pending* throughout, because it has not been tested against a live production project.
+  Update the status copy in `content.ts` and `Architecture.tsx` once it has.
+- **Images:** generated from the pack's PNG screenshots with
+
+  ```bash
+  node scripts/build-bench-assets.mjs <unzipped-pack>/THE-BENCH-PORTFOLIO-PACK
+  ```
+
+  Each screenshot is written at 960 px and 1440 px wide (WebP). The 1200×630 share image is cropped from the
+  courtroom screenshot (10), not from the title screen, so the logo wording never appears as the title in link previews.
+
+### ORDER UP! (featured case study)
+
+- **Data:** `src/data/games/order-up.ts` holds the catalogue entry, the play URL
+  (`https://order-up-kitchen.netlify.app`) and all 19 screenshots with the pack's captions and alt text, in five
+  gallery groups. The page copy is in `src/case-studies/order-up/content.ts`. Emergencies and modes are described only
+  where the pack or its screenshots show what they do; the rest are listed by name.
+- **Page:** `src/case-studies/order-up/` contains the page: hero, overview, "Two players, two halves" (screenshots 03
+  and 04, taken at the same moment), how a shift works, the thirteen restaurants, emergencies, ways to play, how it was
+  built, the gallery and a closing section. "Play ORDER UP!" buttons in the hero and closing section open the game in
+  a new tab (`rel="noopener noreferrer"`). The game is linked, never framed, so the Content Security Policy is unchanged.
+- **Theme:** the card accent `diner` and the page use the game's palette (tomato red, golden yellow, cream, teal, deep
+  navy). Small text only sits on navy, deep teal or cream; contrast ratios are listed at the top of the CSS module.
+- **Images:** copied unchanged from the pack's `web/` and `brand/` folders into `public/games/order-up/`
+  (landscape 960/1920 px, phone 585/1170 px, logo 640/1186 px, share image 1200×630). Only the hero logo is loaded
+  eagerly; every other image is lazy-loaded with explicit dimensions.
+- **Claims:** testing is stated as Chrome and Edge only, with 106 automated unit tests passing, as supplied. The page
+  says the operator is best on a computer and the specialist can use a phone.
+
+### HOUSE EDGE (featured case study)
+
+- **Data:** `src/data/games/house-edge.ts` holds the catalogue entry, the play URL
+  (`https://house-edge-game.netlify.app`), the required notice and all 73 screenshots with the pack's captions and alt
+  text, in six gallery groups. The page copy is in `src/case-studies/house-edge/content.ts`, taken from the pack only.
+- **Page:** `src/case-studies/house-edge/` follows the structure of THE BENCH page: hero, introduction with a project
+  file and key figures, an index of the nine numbered sections, the sections themselves, how it was built, the gallery
+  and a closing section. "Play HOUSE EDGE" opens the game in a new tab; the game is linked, never framed.
+- **Notice:** "HOUSE EDGE is a work of fiction for players aged 18 and over. It uses in-game currency only. No real
+  money can be spent, won or withdrawn." appears in the hero and the closing section. Never describe the game as real
+  gambling or suggest that anything real can be won.
+- **Gallery:** with JavaScript, each group longer than six screenshots shows six and a "Show all" button
+  (`aria-expanded`); without JavaScript every screenshot is shown. The full-screen viewer always moves through all 73.
+- **Status:** a new `playable` release status reads "Playable now". The card accent `casino` uses casino gold
+  `#f0b534` and deep purple `#2a1149`; contrast ratios are listed at the top of the CSS module.
+- **Images:** copied unchanged from the pack's `for-the-website/games/house-edge` folder into
+  `public/games/house-edge/` (screenshots at 960 and 1440 px, cover 1280×720, logo 640×357, share image 1200×630).
+
+### Case-study pages and code splitting
+
+Bespoke case studies are registered in `src/case-studies/registry.ts`, keyed by the game's `caseStudy` value. Each
+is a separate lazy chunk: visiting one case study never downloads another's code or styles. To add one, create
+`src/case-studies/<key>/`, add the key to `CaseStudyKey` in `src/types/game.ts`, register it in `registry.ts`, and add
+its entry module to `CASE_STUDY_SOURCES` in `scripts/prerender.ts` (the build fails if you forget).
+
 ### Adding another game
 
 1. Put artwork in `public/games/<slug>/`, e.g. `cover.webp` (4:5), `hero.webp` (16:9 or wider) and screenshots. WebP or AVIF, sized appropriately.
@@ -204,7 +275,7 @@ export const games: Game[] = [
     screenshots: [],
     trailerUrl: 'https://www.youtube.com/watch?v=…',
     storeLinks: [{ label: 'Steam', href: 'https://store.steampowered.com/app/…' }],
-    accent: 'violet', // 'cyan' | 'violet' | 'sunset'
+    accent: 'violet', // 'cyan' | 'violet' | 'sunset' | 'brass' | 'diner' | 'casino'
   },
 ];
 ```
@@ -226,13 +297,13 @@ brand-source/          Master logo artwork (as supplied)
 netlify/functions/     contact.ts — production endpoint (POST /api/contact)
 server/                Platform-agnostic contact handler, email template, Node adapter (+ tests)
 scripts/               prerender, Netlify-like preview server, intro curtain, e2e suite, asset generators
-public/                Static assets: brand logos, icons, OG image, manifest, games/the-big-wrong/ artwork
+public/                Static assets: brand logos, icons, OG image, manifest, games/the-big-wrong/, games/the-bench/, games/order-up/ and games/house-edge/ artwork
 src/
   components/          animations · brand · buttons · footer · forms · gallery · layout · legal · navigation · portfolio
   config/              site.ts (central config) · routes.ts (SEO metadata) · navigation.ts
   context/             MotionPreference (pause-motion control + reduced-motion)
-  case-studies/        the-big-wrong/ — bespoke case-study page, its copy (content.ts) and interactive sections
-  data/                games.ts + games/the-big-wrong.ts (portfolio content)
+  case-studies/        registry.ts (lazy case-study pages) · the-big-wrong/ · the-bench/ · order-up/ · house-edge/ — bespoke pages, copy (content.ts) and interactive sections
+  data/                games.ts + games/the-big-wrong.ts + games/the-bench.ts (portfolio content)
   hooks/               useInView · usePointerParallax · useRouteMeta
   lib/                 contact.ts — validation shared by browser and server (+ tests)
   pages/               Home · About · Portfolio · GameDetail · Contact · PrivacyPolicy · CookiePolicy · NotFound
@@ -281,6 +352,12 @@ src/
 | Portfolio | 98 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | THE BIG WRONG case study | 96 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 | About, Contact, Privacy, Cookies | 100 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| THE BENCH case study ¹ | 88 / 100 / 100 / 100 | 99 / 100 / 100 / 100 |
+| ORDER UP! case study ¹ | 99 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+
+¹ Measured later on the uncompressed local preview server (`scripts/serve.ts`), where THE BIG WRONG case study
+scored 84 for mobile performance in the same run, so the mobile performance figures are not directly comparable
+with the rows above.
 
 Real-world scores will vary with network conditions and hosting.
 

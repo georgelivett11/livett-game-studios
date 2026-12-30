@@ -1,0 +1,155 @@
+.transcript {
+  display: grid;
+  margin: 0;
+  background: #f4f0e8;
+  color: #2a211a;
+  box-shadow:
+    0 0 0 1px rgba(184, 154, 96, 0.5),
+    0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  background: #38251d;
+  color: #e8ddc7;
+  font-family: var(--f-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #d2b77f;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c0614f;
+  animation: bench-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes bench-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.lines {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 1.4rem 1.25rem 0.5rem;
+  list-style: none;
+}
+
+.lines li {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid rgba(56, 37, 29, 0.22);
+}
+
+.speaker {
+  font-family: var(--f-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #642f35;
+}
+
+.lines p {
+  font-family: var(--f-bench-body);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.ruled {
+  border-left-color: #b89a60 !important;
+  animation: bench-enter 600ms var(--ease-out) both;
+}
+
+.ruled p {
+  font-weight: 600;
+}
+
+@keyframes bench-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.75rem 1.25rem 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid rgba(56, 37, 29, 0.18);
+}
+
+.prompt {
+  font-family: var(--f-bench-serif);
+  font-size: 1.0625rem;
+  font-style: italic;
+  color: #4a3a2c;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.rule,
+.reset {
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid #38251d;
+  background: transparent;
+  color: #38251d;
+  font-family: var(--f-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.rule:hover,
+.reset:hover {
+  background: #38251d;
+  color: #f4f0e8;
+}
+
+.rule:focus-visible,
+.reset:focus-visible {
+  outline: 3px solid #642f35;
+  outline-offset: 3px;
+}
+
+.explain {
+  margin: 0;
+  padding: 1rem 1.25rem 1.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #4a3f35;
+}
+
+.explain:empty {
+  padding: 0 0 0.6rem;
+}

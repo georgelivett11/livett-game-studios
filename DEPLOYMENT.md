@@ -81,8 +81,8 @@ different address.)
 **Updating later:** open the project → **Deploys** → drag the new extracted folder onto the *"drag and drop your
 project output folder here"* area.
 
-**What works with drag-and-drop:** all seven pages and THE BIG WRONG case study at clean URLs (`/about`, `/portfolio`,
-`/portfolio/the-big-wrong`, …), the screenshot gallery, the designed 404 page with
+**What works with drag-and-drop:** all seven pages and the THE BIG WRONG, THE BENCH, ORDER UP! and HOUSE EDGE case studies at clean URLs
+(`/about`, `/portfolio`, `/portfolio/the-big-wrong`, `/portfolio/the-bench`, …), the screenshot galleries, the designed 404 page with
 a real 404 status, images, fonts, favicon, share image, `sitemap.xml`, `robots.txt`, and the security and caching
 headers from `_headers`.
 **What doesn't:** the contact form (see the warning above).

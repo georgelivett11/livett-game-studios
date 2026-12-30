@@ -307,3 +307,279 @@
     aspect-ratio: 16 / 10.5;
   }
 }
+
+/* ── Text title (games without a logo) ── */
+.textTitle {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* ── Brass theme: THE BENCH (the game's own palette and serif) ── */
+.card[data-accent='brass'] {
+  --accent: linear-gradient(140deg, #d2b77f, #8a6d3d 55%, #d2b77f);
+  border-radius: 6px;
+  background:
+    radial-gradient(70% 90% at 15% 30%, rgba(100, 47, 53, 0.42), transparent 70%),
+    radial-gradient(50% 70% at 95% 100%, rgba(184, 154, 96, 0.16), transparent 70%),
+    linear-gradient(160deg, #2b1d16, #171613 70%);
+  color: #f4f0e8;
+  box-shadow:
+    inset 0 0 0 1px rgba(210, 183, 127, 0.28),
+    0 40px 120px -50px rgba(0, 0, 0, 0.9);
+}
+
+.card[data-accent='brass']:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(210, 183, 127, 0.4),
+    0 60px 140px -50px rgba(100, 47, 53, 0.9);
+}
+
+.card[data-accent='brass']:has(.link:focus-visible) {
+  outline-color: #d2b77f;
+}
+
+.card[data-accent='brass'] .cover,
+.card[data-accent='brass'] .back,
+.card[data-accent='brass'] .shine {
+  border-radius: 2px;
+}
+
+.card[data-accent='brass'] .cover {
+  box-shadow:
+    0 0 0 1px rgba(210, 183, 127, 0.45),
+    0 40px 80px -30px rgba(0, 0, 0, 0.95);
+}
+
+.card[data-accent='brass'] .featured {
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e0c993, #b89a60);
+  color: #171613;
+}
+
+.card[data-accent='brass'] .status {
+  border-radius: 2px;
+  background: rgba(23, 22, 19, 0.5);
+  color: #e8ddc7;
+  box-shadow: inset 0 0 0 1px rgba(210, 183, 127, 0.3);
+}
+
+.card[data-accent='brass'] .statusDot {
+  background: #d2b77f;
+}
+
+.card[data-accent='brass'] .textTitle {
+  font-family: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #f4f0e8;
+}
+
+.card[data-accent='brass'] .tagline {
+  font-family: 'Playfair Display Variable', 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #d2b77f;
+}
+
+.card[data-accent='brass'] .summary {
+  color: #d0c6b3;
+}
+
+.card[data-accent='brass'] .chips li {
+  border-radius: 2px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(210, 183, 127, 0.3);
+  color: #e8ddc7;
+}
+
+.card[data-accent='brass'] .meta {
+  border-top-color: rgba(210, 183, 127, 0.22);
+}
+
+.card[data-accent='brass'] .meta dt {
+  color: #a99e8a;
+}
+
+.card[data-accent='brass'] .cta {
+  border-radius: 2px;
+  background: linear-gradient(180deg, #d9bf86, #b89a60);
+  color: #171613;
+  box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.9);
+}
+
+.card[data-accent='brass'] .ctaArrow {
+  border-radius: 2px;
+  background: rgba(23, 22, 19, 0.15);
+}
+
+/* ── Diner theme: ORDER UP! (the game's own palette) ──
+   Cream on navy 14.9:1 · yellow on navy 10.1:1 · navy on yellow 10.1:1 ·
+   mist on navy 10.5:1. The tomato red is decoration only. */
+.card[data-accent='diner'] {
+  --accent: linear-gradient(100deg, #e8432b, #ffc531 50%, #0e8f8c);
+  background:
+    radial-gradient(70% 90% at 15% 30%, rgba(232, 67, 43, 0.32), transparent 70%),
+    radial-gradient(50% 70% at 95% 100%, rgba(14, 143, 140, 0.3), transparent 70%),
+    linear-gradient(160deg, #1c2c4f, #14213d 70%);
+  color: #fff6e4;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 246, 228, 0.14),
+    0 40px 120px -50px rgba(232, 67, 43, 0.55);
+}
+
+.card[data-accent='diner']:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 246, 228, 0.2),
+    0 60px 140px -50px rgba(232, 67, 43, 0.75);
+}
+
+.card[data-accent='diner']:has(.link:focus-visible) {
+  outline-color: #ffc531;
+}
+
+.card[data-accent='diner'] .cover {
+  box-shadow:
+    0 0 0 4px #fff6e4,
+    0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+
+.card[data-accent='diner'] .featured {
+  background: #ffc531;
+  color: #14213d;
+}
+
+.card[data-accent='diner'] .status {
+  background: rgba(20, 33, 61, 0.55);
+  color: #fff6e4;
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 228, 0.25);
+}
+
+.card[data-accent='diner'] .statusDot {
+  background: #ffc531;
+}
+
+.card[data-accent='diner'] .title img {
+  filter: drop-shadow(0 14px 24px rgba(5, 10, 25, 0.6));
+}
+
+.card[data-accent='diner'] .tagline {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 1.1rem;
+  color: #ffc531;
+}
+
+.card[data-accent='diner'] .summary {
+  color: #c9d2e3;
+}
+
+.card[data-accent='diner'] .chips li {
+  background: rgba(255, 246, 228, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 228, 0.18);
+  color: #fff6e4;
+}
+
+.card[data-accent='diner'] .meta {
+  border-top: 2px dashed rgba(255, 246, 228, 0.2);
+}
+
+.card[data-accent='diner'] .meta dt {
+  color: #a9b4c9;
+}
+
+.card[data-accent='diner'] .cta {
+  background: #ffc531;
+  color: #14213d;
+  box-shadow: 0 5px 0 #c8920c;
+}
+
+.card[data-accent='diner'] .ctaArrow {
+  background: rgba(20, 33, 61, 0.14);
+}
+
+/* ── Casino theme: HOUSE EDGE (casino gold and deep purple) ──
+   Cream on purple 15.1:1 · gold on purple 8.9:1 · purple on gold 8.9:1 ·
+   lilac on purple 9.5:1 · faint lilac on purple 6.2:1. */
+.card[data-accent='casino'] {
+  --accent: linear-gradient(100deg, #ffd977, #f0b534 45%, #b07a12);
+  background:
+    radial-gradient(70% 90% at 15% 30%, rgba(240, 181, 52, 0.2), transparent 70%),
+    radial-gradient(50% 70% at 95% 100%, rgba(226, 55, 91, 0.2), transparent 70%),
+    linear-gradient(160deg, #3a1a5e, #2a1149 55%, #160a28);
+  color: #fff4de;
+  box-shadow:
+    inset 0 0 0 1px rgba(240, 181, 52, 0.3),
+    0 40px 120px -50px rgba(240, 181, 52, 0.45);
+}
+
+.card[data-accent='casino']:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(240, 181, 52, 0.45),
+    0 60px 140px -50px rgba(240, 181, 52, 0.6);
+}
+
+.card[data-accent='casino']:has(.link:focus-visible) {
+  outline-color: #f0b534;
+}
+
+.card[data-accent='casino'] .cover {
+  box-shadow:
+    0 0 0 4px #f0b534,
+    0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+
+.card[data-accent='casino'] .featured {
+  background: linear-gradient(100deg, #ffd977, #f0b534);
+  color: #2a1149;
+}
+
+.card[data-accent='casino'] .status {
+  background: rgba(22, 10, 40, 0.55);
+  color: #fff4de;
+  box-shadow: inset 0 0 0 1px rgba(240, 181, 52, 0.35);
+}
+
+.card[data-accent='casino'] .statusDot {
+  background: #f0b534;
+}
+
+.card[data-accent='casino'] .tagline {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 1.1rem;
+  color: #f0b534;
+}
+
+.card[data-accent='casino'] .summary {
+  color: #cdbfe0;
+}
+
+.card[data-accent='casino'] .chips li {
+  background: rgba(22, 10, 40, 0.4);
+  box-shadow: inset 0 0 0 1px rgba(240, 181, 52, 0.3);
+  color: #fff4de;
+}
+
+.card[data-accent='casino'] .meta {
+  border-top-color: rgba(240, 181, 52, 0.25);
+}
+
+.card[data-accent='casino'] .meta dt {
+  color: #a996c4;
+}
+
+.card[data-accent='casino'] .cta {
+  background: linear-gradient(180deg, #ffd06a, #f0b534);
+  color: #2a1149;
+  box-shadow: 0 16px 40px -18px rgba(240, 181, 52, 0.8);
+}
+
+.card[data-accent='casino'] .ctaArrow {
+  background: rgba(42, 17, 73, 0.14);
+}

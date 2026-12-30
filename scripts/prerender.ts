@@ -36,6 +36,8 @@ interface RouteMeta {
     cover: ImageMeta;
     socialImage?: ImageMeta;
     screenshots: ImageMeta[];
+    caseStudy?: string;
+    playUrl?: string;
   };
 }
 
@@ -75,6 +77,19 @@ const PAGE_SOURCES: Record<string, string[]> = {
   '/404': ['src/pages/NotFound/NotFoundPage.tsx'],
 };
 const GAME_SOURCES = ['src/pages/GameDetail/GameDetailPage.tsx', 'src/pages/NotFound/NotFoundPage.tsx'];
+// Bespoke case studies are separate chunks (src/case-studies/registry.ts).
+const CASE_STUDY_SOURCES: Record<string, string> = {
+  'the-big-wrong': 'src/case-studies/the-big-wrong/TheBigWrongCaseStudy.tsx',
+  'the-bench': 'src/case-studies/the-bench/TheBenchCaseStudy.tsx',
+  'order-up': 'src/case-studies/order-up/OrderUpCaseStudy.tsx',
+  'house-edge': 'src/case-studies/house-edge/HouseEdgeCaseStudy.tsx',
+};
+function sourcesFor(meta: RouteMeta, url: string) {
+  if (PAGE_SOURCES[url]) return PAGE_SOURCES[url];
+  const study = meta.game?.caseStudy;
+  if (study && !CASE_STUDY_SOURCES[study]) throw new Error(`No prerender source registered for case study "${study}"`);
+  return study ? [...GAME_SOURCES, CASE_STUDY_SOURCES[study]!] : GAME_SOURCES;
+}
 
 function routeAssets(sources: string[]) {
   const css = new Set<string>();
@@ -158,8 +173,13 @@ function structuredData(meta: RouteMeta) {
       genre: g.genres,
       gamePlatform: g.platformNote ? `Web browser (${g.platformNote.toLowerCase()})` : 'Web browser',
       applicationCategory: 'Game',
-      playMode: ['SinglePlayer', 'MultiPlayer'],
-      ...(g.playerRange ? { numberOfPlayers: { '@type': 'QuantitativeValue', minValue: g.playerRange[0], maxValue: g.playerRange[1] } } : {}),
+      ...(g.playerRange
+        ? {
+            playMode: g.playerRange[1] > 1 ? ['SinglePlayer', 'MultiPlayer'] : ['SinglePlayer'],
+            numberOfPlayers: { '@type': 'QuantitativeValue', minValue: g.playerRange[0], maxValue: g.playerRange[1] },
+          }
+        : {}),
+      ...(g.playUrl ? { sameAs: g.playUrl } : {}),
       image: `${site}${(g.socialImage ?? g.cover).src}`,
       screenshot: g.screenshots.slice(0, 6).map((shot) => ({ '@type': 'ImageObject', url: `${site}${shot.src}`, caption: shot.alt })),
       author: { '@id': organization['@id'] },
@@ -201,7 +221,7 @@ function head(meta: RouteMeta) {
 
 function page(meta: RouteMeta, url: string, withIntro: boolean) {
   const appHtml = render(url);
-  const assets = routeAssets(PAGE_SOURCES[url] ?? GAME_SOURCES);
+  const assets = routeAssets(sourcesFor(meta, url));
   return template
     .replace('<!--app-head-->', head(meta) + (withIntro ? `\n    ${INTRO_STYLE}` : ''))
     .replace('</head>', `  ${assets}\n  </head>`)

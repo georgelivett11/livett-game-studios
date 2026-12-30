@@ -1,3 +1,4 @@
+import '@fontsource-variable/playfair-display/wght.css';
 import { Link } from 'react-router';
 import { RELEASE_STATUS_LABEL, type Game } from '../../types/game';
 import { ArrowIcon } from '../buttons/Button';
@@ -30,7 +31,7 @@ export function FeaturedGameCard({ game, headingLevel: Heading = 'h3' }: Feature
               {RELEASE_STATUS_LABEL[game.status]}
             </span>
           </p>
-          <Heading className={styles.title}>
+          <Heading className={game.logo ? styles.title : styles.textTitle}>
             {game.logo ? (
               <img src={game.logo.src} alt={game.title} width={game.logo.width} height={game.logo.height} loading="lazy" decoding="async" />
             ) : (
@@ -64,7 +65,7 @@ export function FeaturedGameCard({ game, headingLevel: Heading = 'h3' }: Feature
             </div>
           </dl>
           <span className={styles.cta}>
-            Explore the case study
+            {game.cardCta ?? 'Explore the case study'}
             <span className={styles.ctaArrow}>
               <ArrowIcon />
             </span>

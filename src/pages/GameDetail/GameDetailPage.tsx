@@ -1,7 +1,7 @@
 import { useParams } from 'react-router';
 import { Reveal } from '../../components/animations/Reveal';
 import { Button } from '../../components/buttons/Button';
-import TheBigWrongCaseStudy from '../../case-studies/the-big-wrong/TheBigWrongCaseStudy';
+import { CASE_STUDIES } from '../../case-studies/registry';
 import { getGameBySlug } from '../../data/games';
 import { RELEASE_STATUS_LABEL } from '../../types/game';
 import NotFoundPage from '../NotFound/NotFoundPage';
@@ -16,7 +16,10 @@ export default function GameDetailPage() {
   const { slug } = useParams();
   const game = getGameBySlug(slug);
   if (!game) return <NotFoundPage />;
-  if (game.caseStudy === 'the-big-wrong') return <TheBigWrongCaseStudy />;
+  if (game.caseStudy) {
+    const CaseStudy = CASE_STUDIES[game.caseStudy];
+    return <CaseStudy />;
+  }
 
   return (
     <article className={styles.page}>
